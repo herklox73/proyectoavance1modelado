@@ -1,0 +1,234 @@
+use("techstore_inventory");
+
+db.productos.drop();
+db.createCollection("productos", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre", "sku", "precio_unitario", "stock", "tipo_producto"],
+      properties: {
+        nombre: { bsonType: "string" },
+        sku: { bsonType: "string" },
+        precio_unitario: { bsonType: "number" },
+        stock: { bsonType: "number" },
+        tipo_producto: {
+          bsonType: "string",
+          enum: ["Laptop", "Smartphone", "Monitor", "Accesorio"], 
+        },
+        fecha_creacion: { bsonType: "date" },
+        categoria: {
+          bsonType: "object",
+          required: ["nombre_categoria"],
+          properties: {
+            nombre_categoria: { bsonType: "string" },
+          },
+        },
+        proveedor: {
+          bsonType: "object",
+          required: ["nombre_proveedor"],
+          properties: {
+            nombre_proveedor: { bsonType: "string" },
+            telefono: { bsonType: "string" },
+            email: { bsonType: "string" },
+            direccion: { bsonType: "string" },
+          },
+        },
+        especificaciones: {
+          bsonType: "object",
+          
+        },
+      },
+    },
+  },
+});
+
+
+db.productos.createIndex({ sku: 1 }, { unique: true });
+
+// Insertar productos 
+db.productos.insertMany([
+  {
+    nombre: "Laptop Lenovo ThinkPad X1 Carbon",
+    sku: "LAP-THINKX1",
+    precio_unitario: 1200, 
+    stock: 8,
+    tipo_producto: "Laptop",
+    fecha_creacion: new Date(),
+    categoria: { nombre_categoria: "Computadoras" },
+    proveedor: {
+      nombre_proveedor: "Tech Supplier S.A.",
+      telefono: "0999999999",
+      email: "ventas@techsupplier.com",
+      direccion: "Av. Central 123, Quito",
+    },
+    especificaciones: {
+      marca: "Lenovo",
+      modelo: "ThinkPad X1 Carbon",
+      procesador: "Intel Core i7",
+      ram: "16 GB",
+      almacenamiento: "512 GB SSD",
+      sistema_operativo: "Windows 11 Pro",
+      pantalla: "14 pulgadas FHD",
+    },
+  },
+  {
+    nombre: "Smartphone Samsung Galaxy A55",
+    sku: "SM-A55-128GB",
+    precio_unitario: 650,
+    stock: 15,
+    tipo_producto: "Smartphone",
+    fecha_creacion: new Date(),
+    categoria: { nombre_categoria: "Celulares" },
+    proveedor: {
+      nombre_proveedor: "MobileCorp",
+      telefono: "0987654321",
+      email: "contacto@mobilecorp.com",
+      direccion: "Av. Las Américas, Guayaquil",
+    },
+    especificaciones: {
+      marca: "Samsung",
+      modelo: "Galaxy A55",
+      almacenamiento: "128 GB",
+      camara: "64 MP",
+      bateria: "5000 mAh",
+      sistema_operativo: "Android 14",
+      color: "Negro",
+    },
+  },
+  {
+    nombre: 'Monitor LG UltraWide 29"',
+    sku: "MON-LG29UW",
+    precio_unitario: 350,
+    stock: 20,
+    tipo_producto: "Monitor",
+    fecha_creacion: new Date(),
+    categoria: { nombre_categoria: "Monitores" },
+    proveedor: {
+      nombre_proveedor: "Displays Ecuador",
+      telefono: "0977777777",
+      email: "ventas@displays.ec",
+      direccion: "Calle Norte 456, Santo Domingo",
+    },
+    especificaciones: {
+      marca: "LG",
+      modelo: 'UltraWide 29"',
+      resolucion: "2560x1080",
+      tipo_panel: "IPS",
+      tasa_refresco: "75Hz",
+      tamaño_pantalla: "29 pulgadas",
+      puertos: ["HDMI", "DisplayPort"],
+    },
+  },
+  
+  {
+    nombre: "Laptop HP Pavilion 15",
+    sku: "LAP-HP-PAVILION",
+    precio_unitario: 850,
+    stock: 12,
+    tipo_producto: "Laptop",
+    fecha_creacion: new Date(),
+    categoria: { nombre_categoria: "Computadoras" },
+    proveedor: {
+      nombre_proveedor: "Tech Supplier S.A.",
+      telefono: "0999999999",
+      email: "ventas@techsupplier.com",
+      direccion: "Av. Central 123, Quito",
+    },
+    especificaciones: {
+      marca: "HP",
+      modelo: "Pavilion 15",
+      procesador: "AMD Ryzen 5",
+      ram: "8 GB",
+      almacenamiento: "256 GB SSD",
+      sistema_operativo: "Windows 11 Home",
+      color: "Plateado",
+    },
+  },
+  {
+    nombre: "iPhone 14 128GB",
+    sku: "SM-IPHONE-14",
+    precio_unitario: 1100,
+    stock: 6,
+    tipo_producto: "Smartphone",
+    fecha_creacion: new Date(),
+    categoria: { nombre_categoria: "Celulares" },
+    proveedor: {
+      nombre_proveedor: "Global Tech Imports",
+      telefono: "0966666666",
+      email: "importaciones@globaltech.com",
+      direccion: "Zona Industrial, Cuenca",
+    },
+    especificaciones: {
+      marca: "Apple",
+      modelo: "iPhone 14",
+      almacenamiento: "128 GB",
+      camara: "12 MP Dual",
+      sistema_operativo: "iOS 17",
+      color: "Azul medianoche",
+    },
+  },
+  {
+    nombre: 'Monitor Samsung 27" 4K',
+    sku: "MON-SAMSUNG-27",
+    precio_unitario: 450,
+    stock: 18,
+    tipo_producto: "Monitor",
+    fecha_creacion: new Date(),
+    categoria: { nombre_categoria: "Monitores" },
+    proveedor: {
+      nombre_proveedor: "MobileCorp",
+      telefono: "0987654321",
+      email: "contacto@mobilecorp.com",
+      direccion: "Av. Las Américas, Guayaquil",
+    },
+    especificaciones: {
+      marca: "Samsung",
+      modelo: 'Smart Monitor 27" 4K',
+      resolucion: "3840x2160",
+      conectividad: ["HDMI", "USB-C", "WiFi"],
+      tasa_refresco: "60Hz",
+      altavoces_integrados: true,
+    },
+  },
+]);
+
+
+use("techstore_inventory");
+
+// 1. Mostrar todos los productos
+db.productos.find().pretty();
+
+// 2. Buscar producto por SKU
+db.productos.find({ sku: "LAP-THINKX1" }).pretty();
+
+// 3. Filtrar por tipo de producto
+db.productos.find({ tipo_producto: "Laptop" }).pretty();
+
+// 4. Productos con stock bajo (< 10)
+db.productos.find({ stock: { $lt: 10 } }).pretty();
+
+// 5. Productos por proveedor
+db.productos
+  .find({ "proveedor.nombre_proveedor": "Tech Supplier S.A." })
+  .pretty();
+
+// 6. Actualizar stock (simulando venta)
+db.productos.updateOne({ sku: "SM-A55-128GB" }, { $inc: { stock: -1 } });
+
+// 7. Actualizar precio
+db.productos.updateOne(
+  { sku: "LAP-THINKX1" },
+  { $set: { precio_unitario: 1300 } }
+);
+
+// 8. Agregar campo nuevo a todos los productos
+db.productos.updateMany({}, { $set: { activo: true } });
+
+// 9. Contar productos por tipo
+db.productos.aggregate([
+  { $group: { _id: "$tipo_producto", total: { $sum: 1 } } },
+  { $sort: { total: -1 } },
+]);
+
+// 10. Productos con precio > 500
+db.productos.find({ precio_unitario: { $gt: 500 } }).pretty();
